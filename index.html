@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adithya Narayanan - Portfolio</title>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #05050A;
+            color: #E2E8F0;
+            overflow-x: hidden;
+        }
+
+        /* --- Starfield Background Canvas --- */
+        #starfield-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        /* --- Scroll Animation Styles --- */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .pop-in {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .pop-in.is-visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* --- Button Hover Effects --- */
+        .btn-glow {
+            transition: all 0.3s ease;
+        }
+
+        .btn-glow:hover {
+            box-shadow: 0 0 15px rgba(100, 255, 218, 0.6), 0 0 30px rgba(100, 255, 218, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* --- Project Card Hover Effect --- */
+        .project-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .project-card:hover .project-image {
+            transform: scale(1.05);
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* --- Moving Animation for Social Icons --- */
+        @keyframes move {
+            0% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-5px) rotate(5deg); }
+            50% { transform: translateY(0) rotate(0deg); }
+            75% { transform: translateY(5px) rotate(-5deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        .social-icon {
+            animation: move 3s infinite ease-in-out;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen">
+    <!-- Starfield Background Canvas -->
+    <canvas id="starfield-canvas"></canvas>
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 w-full z-50 p-6 backdrop-blur-sm bg-black/30">
+        <nav class="container mx-auto flex items-center justify-between">
+            <h1 class="text-2xl font-bold text-teal-400">PORTFOLIO WEBSITE</h1>
+            <ul class="flex space-x-6 text-gray-300 font-medium">
+                <li><a href="#about" class="hover:text-teal-400 transition-colors duration-300">About</a></li>
+                <li><a href="#projects" class="hover:text-teal-400 transition-colors duration-300">Projects</a></li>
+                <li><a href="#contact" class="hover:text-teal-400 transition-colors duration-300">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="relative z-10">
+        <!-- Hero Section -->
+        <section id="hero" class="min-h-screen flex items-center justify-center p-8 text-center relative">
+            <div class="space-y-6 max-w-4xl mx-auto">
+                <h2 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-tight mb-4 animate-fade-in-down">
+                    Hello, I'm <span class="text-teal-400">Adithya Narayanan</span>.
+                </h2>
+                <p class="text-lg sm:text-xl text-gray-400 leading-relaxed max-w-2xl mx-auto animate-fade-in-up">
+                 Welcome! You've successfully navigated the web to find me. No, I don't have a prize, but I do have a portfolio. Enjoy!
+                </p>
+                <div class="mt-8 flex justify-center space-x-4 animate-pop-in">
+                    <a href="#projects" class="inline-block px-8 py-3 bg-teal-500 text-white font-bold rounded-full btn-glow">
+                        View My Work
+                    </a>
+                    <a href="#contact" class="inline-block px-8 py-3 bg-gray-700 text-gray-200 font-bold rounded-full btn-glow">
+                        Get In Touch
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-24 fade-in-up container mx-auto px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between space-y-8 md:space-y-0 md:space-x-12">
+                <div class="md:w-1/2">
+                    <div class="relative w-full h-80 md:h-96 rounded-3xl overflow-hidden shadow-2xl pop-in">
+                        <!-- Placeholder Image -->
+                        <img src="WhatsApp Image 2025-09-10 at 20.01.27_7cef4d93.jpg" alt="Adithya Narayanan" class="w-full h-full object-cover transform transition-transform duration-500 hover:scale-105">
+                    </div>
+                </div>
+                <div class="md:w-1/2 space-y-6 fade-in-up">
+                    <h3 class="text-4xl font-extrabold text-white">About Me</h3>
+                    <p class="text-gray-400 text-lg leading-relaxed">
+                        I’m Adithya Narayanan, a student at Rajagiri School of Engineering and Technology (AIDS department — the AI & Data Science kind, not the other one).
+
+I love working with data, coding up smart solutions, and finding the fun side of tech. My goal? Build things that solve problems and make people smile (even if it’s just during debugging).
+                    </p>
+                    <p class="text-gray-400 text-lg leading-relaxed">
+                       
+                    </p>
+                </div>
+            </div>
+        </section>
+       
+}
+        <section id="socials" class="py-24 container mx-auto px-8 fade-in-up">
+            <h3 class="text-4xl font-extrabold text-white text-center mb-12">Let's Connect</h3>
+            <div class="flex justify-center space-x-8">
+                <!-- GitHub -->
+                <a href="#" target="_blank" class="text-gray-400 hover:text-teal-400 transition-colors duration-300 transform hover:scale-110">
+                    <i class="fab fa-github text-5xl"></i>
+                </a>
+                <!-- Instagram -->
+                <a href="#" target="_blank" class="text-gray-400 hover:text-teal-400 transition-colors duration-300 transform hover:scale-110">
+                    <i class="fab fa-instagram text-5xl"></i>
+                </a>
+                <!-- Snapchat -->
+                <a href="#" target="_blank" class="text-gray-400 hover:text-teal-400 transition-colors duration-300 transform hover:scale-110">
+                    <i class="fab fa-snapchat-ghost text-5xl"></i>
+                </a>
+            </div>
+        </section>
+
+
+                
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 container mx-auto px-8 fade-in-up">
+            <h3 class="text-4xl font-extrabold text-white text-center mb-12">Get In Touch</h3>
+            <div class="max-w-xl mx-auto space-y-6">
+                <p class="text-center text-gray-400 text-lg">
+                    I'm always open to new opportunities and collaborations. Feel free to reach out to me!
+                </p>
+                <form class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <input type="text" placeholder="Your Name" class="w-full p-4 rounded-xl bg-gray-800 border border-gray-700 text-gray-300 focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all">
+                        <input type="email" placeholder="Your Email" class="w-full p-4 rounded-xl bg-gray-800 border border-gray-700 text-gray-300 focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all">
+                    </div>
+                    <textarea placeholder="Your Message" rows="5" class="w-full p-4 rounded-xl bg-gray-800 border border-gray-700 text-gray-300 focus:outline-none focus:ring-2 focus:ring-teal-500 transition-all"></textarea>
+                    <div class="text-center">
+                        <button type="submit" class="px-8 py-3 bg-teal-500 text-white font-bold rounded-full btn-glow">
+                            Send Message
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+    
+
+
+    <!-- Footer -->
+    <footer class="text-center py-8 text-gray-500 text-sm">
+        &copy; 2025 Adithya Narayanan. All rights reserved.
+    </footer>
+
+    <script>
+        // JavaScript for Scroll Animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.2
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const animatedElements = document.querySelectorAll('.fade-in-up, .pop-in');
+            animatedElements.forEach(el => observer.observe(el));
+        });
+
+        // Starfield Background Animation
+        const canvas = document.getElementById('starfield-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, stars, starCount = 1000;
+
+        // Resize canvas to fill the window
+        function resizeCanvas() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Create initial stars
+        function createStars() {
+            stars = [];
+            for (let i = 0; i < starCount; i++) {
+                stars.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    z: Math.random() * width,
+                    size: Math.random() * 2
+                });
+            }
+        }
+        createStars();
+
+        // Animation loop
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = '#E2E8F0'; // Star color
+
+            for (let i = 0; i < starCount; i++) {
+                const star = stars[i];
+
+                // Update star position based on a simple "floating" effect
+                star.z -= 0.5;
+                if (star.z <= 0) {
+                    star.x = Math.random() * width;
+                    star.y = Math.random() * height;
+                    star.z = width;
+                }
+
+                const screenX = ((star.x - width / 2) * (width / star.z)) + width / 2;
+                const screenY = ((star.y - height / 2) * (width / star.z)) + height / 2;
+                const starSize = star.size * (width / star.z);
+                
+                // Draw the star
+                ctx.beginPath();
+                ctx.arc(screenX, screenY, starSize, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+</body>
+
+</html>
